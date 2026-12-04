@@ -1,0 +1,121 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-white font-sans text-charcoal antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display font-semibold text-navy;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid theme("colors.copper.DEFAULT");
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background-color: rgba(196, 123, 69, 0.22);
+    color: #142b45;
+  }
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-shell px-5 sm:px-8 lg:px-10;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-3 font-sans text-[11px] font-semibold uppercase tracking-[0.24em] text-copper;
+  }
+
+  .eyebrow::before {
+    content: "";
+    @apply block h-px w-8 bg-copper/60;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-sm px-6 py-3.5 text-sm font-semibold tracking-wide transition-colors duration-200;
+  }
+
+  .btn-primary {
+    @apply btn bg-copper text-white hover:bg-copper-deep;
+  }
+
+  .btn-navy {
+    @apply btn bg-navy text-white hover:bg-navy-deep;
+  }
+
+  .btn-outline {
+    @apply btn border border-navy/20 text-navy hover:border-navy hover:bg-navy hover:text-white;
+  }
+
+  .btn-ghost-light {
+    @apply btn border border-white/35 text-white hover:border-white hover:bg-white hover:text-navy;
+  }
+
+  .field {
+    @apply w-full rounded-sm border border-navy/15 bg-white px-3.5 py-3 text-[15px] text-charcoal placeholder:text-slateink/60 transition-colors focus:border-copper focus:outline-none focus:ring-0;
+  }
+
+  .field-error {
+    @apply border-red-500/70 bg-red-50/40;
+  }
+}
+
+@layer utilities {
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition:
+      opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+  }
+
+  .reveal[data-visible="true"] {
+    opacity: 1;
+    transform: none;
+  }
+
+  .hairline-grid {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+    background-size: 88px 88px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
